@@ -177,6 +177,16 @@ doctor-appointment-system/
 
 ---
 
+## Screenshots
+
+![Home page](docs/screenshots/home.png)
+![Find a doctor](docs/screenshots/find.png)
+![Booking](docs/screenshots/book.png)
+![Booking confirmed](docs/screenshots/confirm.png)
+![Patient dashboard](docs/screenshots/patient.png)
+![Doctor dashboard](docs/screenshots/doctor.png)
+![Admin dashboard](docs/screenshots/admin.png)
+
 ## Team
 
 | Member | Student ID | Main contribution |
