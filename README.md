@@ -8,7 +8,7 @@ A full-stack web application for booking doctor appointments online. Patients fi
 
 Course: Software Project Training, Nanjing University of Information Science and Technology (NUIST)
 
-GitHub repository: `[add repository link here]`
+GitHub repository: <https://github.com/farhanifaz01/medicare>
 
 ---
 
