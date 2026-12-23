@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare Doctor Appointment System — Final Project Report</title>
+  <style>
+    @page { size: A4; margin: 22mm 18mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Georgia, Cambria, serif;
+      color: #111827;
+      line-height: 1.55;
+      margin: 0;
+      padding: 0;
+      background: #f3f4f6;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      padding: 24mm 20mm;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    @media print {
+      body { background: #fff; }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+      .page:last-child { page-break-after: auto; }
+      .no-print { display: none !important; }
+    }
+    .print-bar {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 99;
+      display: flex;
+      gap: 8px;
+    }
+    .print-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2,132,199,0.3);
+    }
+    /* Cover Page matching uploaded image template */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      min-height: 248mm;
+      padding: 36mm 8mm 10mm 8mm;
+    }
+    .cover-title {
+      font-size: 28pt;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin: 0;
+      text-transform: uppercase;
+    }
+    .cover-subtitle {
+      font-size: 18pt;
+      margin: 18px 0 0 0;
+      font-weight: normal;
+      color: #1f2937;
+    }
+    .cover-report-type {
+      font-size: 16pt;
+      font-weight: bold;
+      margin: 56px 0 12px 0;
+    }
+    .cover-degree {
+      font-size: 13pt;
+      margin: 0;
+    }
+    .cover-meta {
+      display: flex;
+      justify-content: space-between;
+      text-align: left;
+      margin: 56px 12px 0 12px;
+      font-size: 11.5pt;
+      line-height: 1.5;
+    }
+    .cover-meta .right { text-align: right; }
+    .cover-meta h4 {
+      font-size: 13pt;
+      margin: 0 0 6px 0;
+    }
+    .cover-school {
+      margin-top: 64px;
+      font-size: 13.5pt;
+      line-height: 1.65;
+    }
+    .cover-date {
+      margin-top: 52px;
+      font-size: 12.5pt;
+    }
+    /* Content Typography */
+    h1.section-title {
+      font-size: 16pt;
+      border-bottom: 1.5px solid #0284c7;
+      padding-bottom: 4px;
+      margin: 22px 0 12px 0;
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 13pt;
+      margin: 16px 0 8px 0;
+      color: #0369a1;
+    }
+    h3 {
+      font-size: 11.5pt;
+      margin: 12px 0 6px 0;
+      color: #1e293b;
+    }
+    p, li {
+      font-size: 10.5pt;
+      text-align: justify;
+    }
+    ul, ol { margin: 6px 0 10px 22px; padding: 0; }
+    li { margin-bottom: 4px; }
+    .keywords {
+      background: #f0f9ff;
+      border-left: 3px solid #0284c7;
+      padding: 8px 12px;
+      font-size: 10.5pt;
+      margin-top: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px 0;
+      font-size: 9pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: bold;
+      color: #0f172a;
+    }
+    pre {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 9px 11px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 7.4pt;
+      line-height: 1.32;
+      overflow-x: hidden;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 8px 0 12px 0;
+    }
+    .arch-box {
+      border: 1px solid #bae6fd;
+      background: #f0f9ff;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 10px 0;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 9pt;
+    }
+    .arch-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 6px 0;
+      flex-wrap: wrap;
+    }
+    .arch-node {
+      border: 1px solid #0284c7;
+      background: #ffffff;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-weight: bold;
+      color: #0c4a6e;
+      min-width: 150px;
+    }
+    .arch-arrow {
+      font-size: 14pt;
+      color: #0284c7;
+      font-weight: bold;
+      line-height: 1;
+    }
+    .pass { color: #047857; font-weight: bold; }
+    .note-box {
+      border: 1px dashed #94a3b8;
+      background: #f8fafc;
+      padding: 10px 14px;
+      font-size: 9.5pt;
+      color: #475569;
+      margin: 12px 0;
+      font-style: italic;
+    }
+    .refs li { margin-bottom: 6px; font-size: 9.5pt; }
+  </style>
+</head>
+<body>
+  <div class="print-bar no-print">
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- COVER PAGE (Matches Uploaded Template) -->
+  <section class="page cover">
+    <div>
+      <h1 class="cover-title">MEDICARE DOCTOR<br/>APPOINTMENT SYSTEM</h1>
+      <p class="cover-subtitle">A Full-Stack Healthcare Appointment &amp; Management Solution</p>
+
+      <p class="cover-report-type">Final Project Report</p>
+      <p class="cover-degree">Bachelor in Computer Science and Technology</p>
+
+      <div class="cover-meta">
+        <div>
+          <h4>Author:</h4>
+          <div><strong>SOFIA ATI ALLAH</strong></div>
+          <div>Student ID: 202353080111</div>
+          <div>Email: sofiaatiallah05@gmail.com</div>
+        </div>
+        <div class="right">
+          <h4>Course Teacher:</h4>
+          <div>Mr. Xia Jingming</div>
+          <div>Department of Computer Science</div>
+        </div>
+      </div>
+
+      <div class="cover-school">
+        <div>Department of Computer Science</div>
+        <div><strong>Nanjing University of Information Science and Technology</strong></div>
+      </div>
+    </div>
+
+    <div class="cover-date">December 19, 2026</div>
+  </section>
+
+  <!-- ABSTRACT + INTRO -->
+  <section class="page">
+    <h1 class="section-title">Abstract</h1>
+    <p>
+      The rapid digitization of healthcare services has created a strong demand for reliable, accessible, and conflict-free online appointment scheduling platforms. Traditional clinic booking methods—such as telephone scheduling, walk-in queues, and paper ledgers—frequently result in scheduling conflicts, long waiting times, administrative overhead, and limited visibility for both patients and physicians. To address these challenges, this project designs and implements <strong>MediCare</strong>, a complete full-stack Doctor Appointment Booking System that connects patients, doctors, and administrators within a unified, secure web application.
+    </p>
+    <p>
+      The system is developed using a modern three-tier client–server architecture. The frontend is built with <strong>React 18, TypeScript, Vite, and Tailwind CSS</strong>, delivering fourteen responsive pages and role-specific dashboards. The backend is implemented with <strong>Node.js and Express.js</strong> as a RESTful API secured with <strong>JSON Web Token (JWT)</strong> authentication, <strong>bcrypt</strong> password hashing, <strong>Zod</strong> schema validation, and <strong>Role-Based Access Control (RBAC)</strong>. At the persistence layer, a normalized relational database schema targeting <strong>MySQL 8.0+</strong>—paired with a portable <strong>SQLite (sql.js)</strong> adapter—models users, patients, doctors, specialties, weekly schedules, appointments, notifications, reviews, and contact inquiries. Double booking is strictly prevented through both transactional API validation and database-level unique slot constraints.
+    </p>
+    <p>
+      The completed application successfully passed <strong>15 out of 15 automated end-to-end API verification tests</strong>, confirming secure authentication, role isolation, dynamic time-slot calculation, past-date rejection, conflict detection (HTTP <code>409 Conflict</code>), automatic slot release upon cancellation, and administrative analytics. The frontend compiled cleanly with zero TypeScript errors across 2,019 bundled modules, demonstrating a robust, maintainable, and production-ready healthcare management solution.
+    </p>
+    <div class="keywords">
+      <strong>Keywords:</strong> Doctor Appointment System; Full-Stack Web Application; RESTful API; Relational Database; Role-Based Access Control.
+    </div>
+
+    <h1 class="section-title">5.1 Introduction</h1>
+    <h3>(1) Main Objectives and Goals</h3>
+    <p>The primary objective of this project is to design and build a real-world, fully functional full-stack Doctor Appointment Booking System—not a static UI prototype—where every button, form, filter, dashboard, and workflow interacts with a live REST API and persistent SQL database. The main goals include:</p>
+    <ul>
+      <li><strong>Patient Self-Service:</strong> Account registration, secure login, doctor search and filtering by name or specialty, viewing doctor profiles and availability, booking appointments, rescheduling/cancelling visits, history tracking, notifications, and submitting verified ratings/reviews.</li>
+      <li><strong>Doctor Workspace:</strong> Dedicated dashboard displaying total, daily, pending, and completed appointments; accepting, rejecting, or completing requests with clinical notes; updating professional profiles; and configuring weekly working hours and slot durations.</li>
+      <li><strong>Administrative Governance &amp; Analytics:</strong> Protected console with KPI statistics, monthly trend charts, status distribution visualizations, medical specialty CRUD management, doctor onboarding, user activation/deactivation, and full appointment oversight.</li>
+      <li><strong>Scheduling Integrity &amp; Security:</strong> Zero double booking, past-date rejection, automatic slot release on cancellation, bcrypt password hashing, JWT authentication, Zod validation, SQL injection prevention, and strict role-based authorization.</li>
+    </ul>
+
+    <h3>(2) Primary Technical Approaches Adopted by Others</h3>
+    <ol>
+      <li><strong>Monolithic Server-Rendered Systems:</strong> Traditional PHP/WordPress or legacy server-template platforms tightly coupling UI HTML and SQL queries.</li>
+      <li><strong>NoSQL Document Prototypes:</strong> Lightweight MongoDB/Firebase apps without rigid relational foreign keys or active-slot unique constraints.</li>
+      <li><strong>Static Frontend Prototypes:</strong> Client-only demos relying on <code>localStorage</code> or hard-coded arrays without real authentication or persistent shared state.</li>
+      <li><strong>Enterprise EHR Suites:</strong> Heavyweight hospital software with high licensing costs and complex deployment overhead.</li>
+    </ol>
+
+    <h3>(3) Problems Faced by These Technical Approaches</h3>
+    <ul>
+      <li><strong>Double Booking &amp; Race Conditions:</strong> Lack of transactional verification and relational unique indexes allows overlapping bookings for the same doctor and time slot.</li>
+      <li><strong>Tight Coupling:</strong> Monolithic templates mix presentation and data logic, reducing maintainability and preventing API reuse.</li>
+      <li><strong>Weak Data Integrity &amp; Confidentiality:</strong> Unstructured or client-side storage cannot enforce referential integrity or isolate sensitive patient information by role.</li>
+    </ul>
+
+    <h3>(4) Main Work Undertaken in This Design</h3>
+    <p>This project executed six complete engineering phases: (i) system architecture, ERD, and UML diagram modeling; (ii) normalized MySQL 8.0+ relational schema design with sample data and portable SQLite fallback; (iii) modular Express REST API development with JWT/RBAC and double-booking prevention; (iv) responsive 14-page React + TypeScript frontend implementation with Recharts analytics; (v) end-to-end automated API testing (15/15 passing) and production build verification; and (vi) comprehensive documentation and clean ZIP packaging.</p>
+  </section>
+
+  <!-- DATA & FRAMEWORK -->
+  <section class="page">
+    <h1 class="section-title">5.2 Data</h1>
+    <p>The database layer uses a normalized <strong>relational SQL schema (3NF)</strong> targeting <strong>MySQL 8.0+</strong> (<code>database/schema.sql</code>), complemented by a zero-setup <strong>SQLite (sql.js)</strong> adapter (<code>backend/src/config/db.js</code>) using identical tables, foreign keys, and parameterized SQL queries. Setting <code>DB_CLIENT=mysql</code> switches to MySQL seamlessly.</p>
+
+    <table>
+      <thead>
+        <tr><th>Table</th><th>Primary Key</th><th>Foreign Keys / Unique Keys</th><th>Purpose &amp; Constraints</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>users</strong></td><td>id</td><td>UQ(email)</td><td>Authentication accounts: full_name, bcrypt password_hash, role (patient/doctor/admin), phone, is_active.</td></tr>
+        <tr><td><strong>specialties</strong></td><td>id</td><td>UQ(name), UQ(slug)</td><td>Medical departments with description, icon, and is_featured flag.</td></tr>
+        <tr><td><strong>patients</strong></td><td>id</td><td>FK/UQ(user_id → users)</td><td>Extended patient profile: date_of_birth, gender, address, blood_group, emergency_contact.</td></tr>
+        <tr><td><strong>doctors</strong></td><td>id</td><td>FK/UQ(user_id), FK(specialty_id), UQ(license_number)</td><td>Doctor profile: bio, experience_years, consultation_fee, education, clinic_location, rating_avg, review_count.</td></tr>
+        <tr><td><strong>doctor_schedules</strong></td><td>id</td><td>FK(doctor_id), UQ(doctor_id, day_of_week)</td><td>Weekly availability (0=Sun..6=Sat), start_time, end_time, slot_duration_minutes, is_available.</td></tr>
+        <tr><td><strong>appointments</strong></td><td>id</td><td>FK(patient_id), FK(doctor_id), UQ(booking_reference), UQ(active_slot_key)</td><td>Core bookings with status lifecycle (Pending, Confirmed, Completed, Cancelled, Rejected) and active-slot double-booking guard.</td></tr>
+        <tr><td><strong>notifications</strong></td><td>id</td><td>FK(user_id → users)</td><td>In-app alerts and simulated email dispatch log (channel: in_app / email_mock).</td></tr>
+        <tr><td><strong>reviews</strong></td><td>id</td><td>FK(doctor_id), FK(patient_id), UQ/FK(appointment_id)</td><td>Verified 1–5 star ratings and comments; unique appointment_id prevents duplicate reviews.</td></tr>
+        <tr><td><strong>contact_messages</strong></td><td>id</td><td>—</td><td>Stores Contact Us page inquiries for administrative follow-up.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Double-Booking Prevention:</strong> In MySQL, a stored generated column <code>active_slot_key</code> equals <code>CONCAT(doctor_id,'#',appointment_date,'#',start_time)</code> only when status is <code>Pending</code>, <code>Confirmed</code>, or <code>Completed</code> (otherwise <code>NULL</code>), guarded by a UNIQUE index. In SQLite, a partial unique index <code>WHERE status IN ('Pending','Confirmed','Completed')</code> enforces the exact same rule. Cancelled or rejected slots are automatically freed for re-booking.</p>
+
+    <h1 class="section-title">5.3 Overall Framework of the Program Design</h1>
+    <p>MediCare uses a decoupled <strong>three-tier architecture</strong> connecting the React SPA, Node.js/Express REST API, and relational SQL database:</p>
+
+    <div class="arch-box">
+      <div style="font-weight:bold;margin-bottom:6px;color:#0369a1;">Presentation Tier (React 18 + TypeScript + Vite + Tailwind CSS)</div>
+      <div class="arch-row">
+        <div class="arch-node">14 Responsive Pages</div>
+        <div class="arch-node">AuthContext &amp; ProtectedRoute</div>
+        <div class="arch-node">Typed API Client (JWT)</div>
+      </div>
+      <div class="arch-arrow">↓ HTTPS / JSON + Bearer Token ↓</div>
+      <div style="font-weight:bold;margin:6px 0;color:#0369a1;">Application Tier (Node.js + Express.js REST API)</div>
+      <div class="arch-row">
+        <div class="arch-node">Helmet / CORS / Zod Validation</div>
+        <div class="arch-node">JWT Auth &amp; RBAC Middleware</div>
+        <div class="arch-node">8 Modular REST Route Handlers</div>
+      </div>
+      <div class="arch-arrow">↓ Parameterized SQL Queries ↓</div>
+      <div style="font-weight:bold;margin:6px 0;color:#0369a1;">Persistence Tier (Dual Database Adapter)</div>
+      <div class="arch-row">
+        <div class="arch-node">MySQL 8.0+ (Production)</div>
+        <div class="arch-node">SQLite sql.js (Zero-Setup Local)</div>
+        <div class="arch-node">Mock Email &amp; Notifications Log</div>
+      </div>
+    </div>
+
+    <p><strong>Key Module Responsibilities:</strong> <code>backend/src/config/db.js</code> abstracts MySQL and SQLite behind uniform <code>query()</code>, <code>queryOne()</code>, and <code>run()</code> helpers. <code>backend/src/utils/slots.js</code> handles slot generation and past-time filtering. On the frontend, <code>App.tsx</code> wires all 14 routes with role-based <code>ProtectedRoute</code> wrappers, while <code>AdminDashboard.tsx</code> integrates Recharts for interactive monthly and status-breakdown charts.</p>
+  </section>
+
+  <!-- PROGRAM CODE -->
+  <section class="page">
+    <h1 class="section-title">5.4 Program Code</h1>
+    <p>Representative core segments are presented below in compact format. The complete source code is provided in the accompanying archive <code>MediCare-Doctor-Appointment-System.zip</code>.</p>
+
+    <h3>1. MySQL Double-Booking Constraint (<code>database/schema.sql</code>)</h3>
+    <pre>CREATE TABLE appointments (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  patient_id INT UNSIGNED NOT NULL,
+  doctor_id INT UNSIGNED NOT NULL,
+  appointment_date DATE NOT NULL,
+  start_time TIME NOT NULL,
+  end_time TIME NOT NULL,
+  status ENUM('Pending','Confirmed','Completed','Cancelled','Rejected') NOT NULL DEFAULT 'Pending',
+  reason_for_visit TEXT NOT NULL,
+  booking_reference VARCHAR(32) NOT NULL,
+  active_slot_key VARCHAR(64) GENERATED ALWAYS AS (
+    IF(status IN ('Pending','Confirmed','Completed'),
+       CONCAT(doctor_id, '#', appointment_date, '#', start_time), NULL)
+  ) STORED,
+  UNIQUE KEY uq_booking_reference (booking_reference),
+  UNIQUE KEY uq_active_doctor_slot (active_slot_key)
+) ENGINE=InnoDB;</pre>
+    <p><em>Functionality:</em> Enforces uniqueness strictly on active bookings so cancelled or rejected slots become immediately reusable without manual intervention.</p>
+
+    <h3>2. JWT Authentication &amp; RBAC Middleware (<code>backend/src/middleware/auth.js</code>)</h3>
+    <pre>async function authenticate(req, res, next) {
+  const token = (req.headers.authorization || '').startsWith('Bearer ')
+    ? req.headers.authorization.slice(7) : null;
+  if (!token) return res.status(401).json({ message: 'Authentication required.' });
+  const decoded = jwt.verify(token, env.jwtSecret);
+  const user = await queryOne(
+    'SELECT id, full_name, email, role, phone, is_active FROM users WHERE id = ?', [decoded.id]
+  );
+  if (!user || !user.is_active) return res.status(401).json({ message: 'Account deactivated.' });
+  req.user = user; next();
+}
+function authorize(...roles) {
+  return (req, res, next) => (!req.user || !roles.includes(req.user.role))
+    ? res.status(403).json({ message: 'Permission denied.' }) : next();
+}</pre>
+    <p><em>Functionality:</em> Verifies session tokens on every protected endpoint, checks account status against the database, and restricts route access by role.</p>
+
+    <h3>3. Slot Availability Verification (<code>backend/src/routes/appointments.routes.js</code>)</h3>
+    <pre>async function verifySlotAvailability(doctorId, dateStr, rawStartTime, excludeId = null) {
+  const startTime = normalizeTime(rawStartTime);
+  if (isPastSlot(dateStr, startTime))
+    return { ok: false, status: 400, message: 'Cannot schedule in the past.' };
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const schedule = await queryOne(
+    'SELECT * FROM doctor_schedules WHERE doctor_id = ? AND day_of_week = ? AND is_available = 1',
+    [doctorId, new Date(y, m - 1, d).getDay()]
+  );
+  if (!schedule) return { ok: false, status: 400, message: 'Doctor unavailable on this day.' };
+  const slot = generateTimeSlots(schedule.start_time, schedule.end_time, schedule.slot_duration_minutes)
+    .find(s => s.start_time === startTime);
+  if (!slot) return { ok: false, status: 400, message: 'Slot outside working hours.' };
+  const conflict = await queryOne(
+    `SELECT id FROM appointments WHERE doctor_id=? AND appointment_date=? AND start_time=?
+     AND status IN ('Pending','Confirmed','Completed') ${excludeId ? 'AND id!=?' : ''}`,
+    excludeId ? [doctorId, dateStr, startTime, excludeId] : [doctorId, dateStr, startTime]
+  );
+  return conflict ? { ok: false, status: 409, message: 'Slot already booked.' } : { ok: true, slot };
+}</pre>
+    <p><em>Functionality:</em> Central validation gate shared by both booking and rescheduling endpoints to guarantee past-time rejection, schedule adherence, and conflict prevention.</p>
+
+    <h3>4. Frontend Role-Based Route Guard (<code>frontend/src/components/ProtectedRoute.tsx</code>)</h3>
+    <pre>export const ProtectedRoute: React.FC&lt;{ children: React.ReactNode; roles?: Role[] }&gt; = ({ children, roles }) =&gt; {
+  const { user, loading } = useAuth();
+  const location = useLocation();
+  if (loading) return &lt;LoadingSpinner label="Verifying your session..." /&gt;;
+  if (!user) return &lt;Navigate to="/login" state={{ from: location.pathname + location.search }} replace /&gt;;
+  if (roles &amp;&amp; !roles.includes(user.role)) {
+    const target = user.role === 'admin' ? '/admin-dashboard'
+      : user.role === 'doctor' ? '/doctor-dashboard' : '/patient-dashboard';
+    return &lt;Navigate to={target} replace /&gt;;
+  }
+  return &lt;&gt;{children}&lt;/&gt;;
+};</pre>
+    <p><em>Functionality:</em> Shields dashboard routes on the client side and redirects unauthorized roles to their own home portal.</p>
+  </section>
+
+  <!-- OPERATION, TESTING, INSIGHTS, REFERENCES -->
+  <section class="page">
+    <h1 class="section-title">5.5 Basic Operation of the Program</h1>
+    <p><strong>Running Locally:</strong> Start the backend API with <code>cd backend &amp;&amp; npm start</code> (<code>http://localhost:5000</code>) and the frontend with <code>cd frontend &amp;&amp; npm run dev</code> (<code>http://localhost:5173</code>). Demo accounts are pre-seeded automatically: Patient (<code>john.doe@example.com</code> / <code>Patient123!</code>), Doctor (<code>sarah.johnson@medicare.com</code> / <code>Doctor123!</code>), and Admin (<code>admin@medicare.com</code> / <code>Admin123!</code>).</p>
+
+    <table>
+      <thead>
+        <tr><th>#</th><th>Automated Verification Check</th><th>Expected</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>GET /api/health &amp; initial DB seeding</td><td>200 OK; 8 specialties, 6 doctors</td><td class="pass">PASS</td></tr>
+        <tr><td>2</td><td>JWT login for Patient, Doctor, Admin</td><td>200 OK with valid Bearer JWT</td><td class="pass">PASS</td></tr>
+        <tr><td>3</td><td>RBAC check: Patient calls /api/admin/stats</td><td>403 Forbidden</td><td class="pass">PASS</td></tr>
+        <tr><td>4</td><td>Dynamic slot calculation for next weekday</td><td>Returns open future slots</td><td class="pass">PASS</td></tr>
+        <tr><td>5</td><td>Past-date booking attempt</td><td>400 Bad Request</td><td class="pass">PASS</td></tr>
+        <tr><td>6</td><td>Valid appointment creation</td><td>201 Created + MED- reference</td><td class="pass">PASS</td></tr>
+        <tr><td>7</td><td>Double-booking same doctor/date/time</td><td>409 Conflict</td><td class="pass">PASS</td></tr>
+        <tr><td>8</td><td>Doctor confirms, patient cancels, slot re-booked</td><td>200 → 200 → 201 Created</td><td class="pass">PASS</td></tr>
+        <tr><td>9</td><td>Admin deletes appointment &amp; Vite/TS build</td><td>200 OK; 2,019 modules, 0 errors</td><td class="pass">PASS</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <strong>Screenshots Placeholder:</strong> Before submitting the final PDF, paste screenshots of (1) Home Page, (2) Find a Doctor, (3) Guided Appointment Booking, (4) Patient Dashboard, (5) Doctor Dashboard, and (6) Admin Analytics Dashboard here.
+    </div>
+
+    <p><strong>Abnormal Runtime Behavior &amp; Handling:</strong> Double-booking collisions return <code>409 Conflict</code> and auto-refresh available slots. Expired JWTs (<code>401</code>) clear stored session state and redirect to login. Deleting a specialty that still has assigned doctors returns <code>400 Bad Request</code> via foreign-key protection. When MySQL is absent locally, the app operates smoothly on persistent SQLite (<code>sql.js</code>).</p>
+
+    <h1 class="section-title">5.6 Design Insights</h1>
+    <p>Developing MediCare underscored several key software engineering insights. First, critical business invariants such as preventing double booking must be enforced across <em>all three tiers</em>—UI filtering, server-side validation, and database unique constraints. Second, introducing a minimal database adapter early allowed the same codebase to support both production MySQL 8.0+ and zero-setup SQLite effortlessly. Third, centralizing JWT verification and role checks in Express middleware eliminated duplicated security logic and preserved patient confidentiality. Future extensions include live SMTP email dispatch, telemedicine video consultations, PDF prescription summaries, and automated CI testing.</p>
+
+    <h1 class="section-title">References</h1>
+    <ol class="refs">
+      <li>Fielding, R. T. (2000). <em>Architectural Styles and the Design of Network-based Software Architectures</em>. University of California, Irvine.</li>
+      <li>React Team (2024). <em>React v18 Official Documentation</em>. https://react.dev</li>
+      <li>Express.js Team (2024). <em>Express — Node.js Web Application Framework</em>. https://expressjs.com</li>
+      <li>Oracle Corporation (2024). <em>MySQL 8.0 Reference Manual</em>. https://dev.mysql.com/doc/refman/8.0/en/</li>
+      <li>Jones, M., Bradley, J., &amp; Sakimura, N. (2015). <em>JSON Web Token (JWT), RFC 7519</em>. IETF.</li>
+      <li>Tailwind Labs (2024). <em>Tailwind CSS Documentation</em>. https://tailwindcss.com/docs</li>
+      <li>TypeScript Team (2024). <em>TypeScript Handbook</em>. https://www.typescriptlang.org/docs/</li>
+    </ol>
+  </section>
+</body>
+</html>
