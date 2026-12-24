@@ -187,6 +187,10 @@ doctor-appointment-system/
 ![Doctor dashboard](docs/screenshots/doctor.png)
 ![Admin dashboard](docs/screenshots/admin.png)
 
+## Documents
+
+All course deliverables are in the [docs](docs) folder. See [docs/DOCUMENTS.md](docs/DOCUMENTS.md) for the full list and [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) for the live demo steps.
+
 ## Team
 
 | Member | Student ID | Main contribution |
