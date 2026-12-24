@@ -196,7 +196,7 @@ All course deliverables are in the [docs](docs) folder. See [docs/DOCUMENTS.md](
 | Member | Student ID | Main contribution |
 | :--- | :--- | :--- |
 | Ifaz Farhan Alam | 202353080073 |SRS, design report, GitHub repository, test plan |
-| Ruzibiza Shema Alain | 202353080118 | `[fill in]` |
+| Ruzibiza Shema Alain | 202353080118 | `Test report, Regression testing, Slides, presenter` |
 | Aouinate Zineb | 202353080087 | `[fill in]` |
 | Harnane Chaimae | 202353080032 | `[fill in]` |
 
